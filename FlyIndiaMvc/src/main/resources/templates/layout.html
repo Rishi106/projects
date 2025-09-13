@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${pageTitle} ?: 'FlyIndia'">FlyIndia</title>
+<link rel="stylesheet" th:href="@{/css/index.css}">
+</head>
+<body>
+<header>
+    <h1>✈ FlyIndia</h1>
+    <nav>
+        <a th:href="@{/}">Home</a>
+        <a th:href="@{/flights}">Flights</a>
+        <a th:href="@{/bookings/user/1}">My Bookings</a>
+        <a th:href="@{/profile}">Profile</a>
+        <a th:href="@{/logout}">Logout</a>
+    </nav>
+</header>
+
+<main>
+    <!-- Child templates will override this -->
+    <div th:fragment="content">
+        <p>Default content goes here.</p>
+    </div>
+</main>
+
+<footer>
+    <p>&copy; 2025 FlyIndia. All rights reserved.</p>
+</footer>
+</body>
+</html>

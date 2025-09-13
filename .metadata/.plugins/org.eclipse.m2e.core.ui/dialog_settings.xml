@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section name="Workbench">
+	<section name="org.eclipse.m2e.core.pom.overview">
+	</section>
+	<section name="org.eclipse.m2e.core.pom.dependencies">
+	</section>
+	<section name="MavenProjectImportWizardPage">
+		<list key="rootDirectory">
+			<item value="C:\Users\hp\OneDrive\Documents\Frontend\phegon-hotel-booking-and-management-react-mysql\backend"/>
+			<item value="C:\Users\hp\Downloads\Emaple"/>
+			<item value="C:\Users\hp\Downloads\users-management-system-java-react\users-management-system-java-react\backend"/>
+			<item value="C:\Users\hp\Downloads\springbootBackend-main\springbootBackend-main\demo"/>
+			<item value="C:\Users\hp\Downloads\software\scm2.0-main"/>
+			<item value="C:\Users\hp\Downloads\scm2.0-main\scm2.0-main"/>
+			<item value="C:\Users\hp\Downloads\book-social-network-ci-pipeline\book-social-network-ci-pipeline\book-network"/>
+			<item value="C:\Users\hp\Downloads\book-social-network-main\book-social-network-main"/>
+		</list>
+		<list key="projectNameTemplate">
+			<item value="[artifactId]"/>
+			<item value="[artifactId]-TRUNK"/>
+			<item value="[artifactId]-[version]"/>
+			<item value="[groupId].[artifactId]"/>
+			<item value="[groupId].[artifactId]-[version]"/>
+			<item value="[name]"/>
+		</list>
+	</section>
+</section>

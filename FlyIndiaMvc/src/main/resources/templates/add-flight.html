@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add Flight</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f7fb;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            max-width: 500px;
+            width: 100%;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .flight-form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-weight: bold;
+            margin-bottom: 6px;
+            color: #555;
+        }
+
+        input {
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            margin-bottom: 18px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        input:focus {
+            border-color: #667eea;
+        }
+
+        .submit-btn {
+            background-color: #667eea;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .submit-btn:hover {
+            background-color: #5a67d8;
+            transform: translateY(-2px);
+        }
+
+        .back-btn {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            font-weight: bold;
+            text-decoration: none;
+            color: #667eea;
+            transition: color 0.3s ease;
+        }
+
+        .back-btn:hover {
+            color: #5a67d8;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Add New Flight</h2>
+        <form th:action="@{/flights/add}" method="post" th:object="${flight}" class="flight-form">
+            <label>Airline:</label>
+            <input type="text" th:field="*{airline}" required />
+
+            <label>Source:</label>
+            <input type="text" th:field="*{source}" required />
+
+            <label>Destination:</label>
+            <input type="text" th:field="*{destination}" required />
+
+            <label>Departure Time:</label>
+            <input type="datetime-local" th:field="*{departureTime}" required />
+
+            <label>Arrival Time:</label>
+            <input type="datetime-local" th:field="*{arrivalTime}" required />
+
+            <label>Seats Available:</label>
+            <input type="number" th:field="*{seatsAvailable}" min="1" required />
+
+            <button type="submit" class="submit-btn">Add Flight</button>
+        </form>
+
+        <a href="#" th:href="@{/flights}" class="back-btn">Back to Flights</a>
+    </div>
+
+</body>
+</html>

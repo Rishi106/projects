@@ -1,0 +1,21 @@
+package com.string.logic.code;
+
+public class ReverseStringClass {
+	public static void main(String [] args) {
+	String str="mohan";
+//	String reversed= new StringBuilder(str).reverse().toString();
+//	System.out.print(reversed);
+//	
+//	}
+	String reversed="";
+ 	
+	for(int i=str.length(); i>0; i--)
+	{
+		reversed +=str.charAt(i);
+	}
+	
+	System.out.println(reversed);
+	}
+	
+
+}

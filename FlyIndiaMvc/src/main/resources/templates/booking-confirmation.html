@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Booking Confirmation</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f9fafb;
+            padding: 20px;
+            color: #333;
+        }
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        h2 {
+            color: #27ae60;
+        }
+        p {
+            margin: 10px 0;
+            font-size: 15px;
+        }
+        a {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 15px;
+            background-color: #3498db;
+            color: white;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        a:hover {
+            background-color: #2980b9;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Booking Confirmed ✅</h2>
+
+    <p>
+        <strong>Booking ID:</strong>
+        <span th:text="${booking.id}"></span>
+    </p>
+    <p>
+        <strong>Flight:</strong>
+        <span th:text="${booking.flight.airline} + ' (' + booking.flight.source + ' → ' + booking.flight.destination + ')'"></span>
+    </p>
+    <p>
+        <strong>Seats Booked:</strong>
+        <span th:text="${booking.seatCount}"></span>
+    </p>
+    <p>
+        <strong>Booking Date:</strong>
+        <span th:text="${#temporals.format(booking.bookingDate, 'yyyy-MM-dd HH:mm')}"></span>
+    </p>
+
+    <a th:href="@{/flights}">Back to Flights</a>
+</div>
+</body>
+</html>

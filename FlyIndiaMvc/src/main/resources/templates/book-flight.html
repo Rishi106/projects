@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Book Flight</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f9fafb;
+            padding: 20px;
+            color: #333;
+        }
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+        }
+        label {
+            font-weight: bold;
+            margin-top: 10px;
+            display: block;
+        }
+        input, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+        button {
+            background-color: #3498db;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            margin-top: 15px;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        a {
+            display: block;
+            margin-top: 15px;
+            text-align: center;
+            text-decoration: none;
+            color: #3498db;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Book Flight</h2>
+
+    <p>
+        <strong>Flight:</strong>
+        <span th:text="${flight.airline} + ' (' + flight.source + ' → ' + flight.destination + ')'"></span>
+    </p>
+    <p>
+        <strong>Departure:</strong>
+        <span th:text="${#temporals.format(flight.departureTime, 'yyyy-MM-dd HH:mm')}"></span>
+    </p>
+    <p>
+        <strong>Seats Available:</strong>
+        <span th:text="${flight.seatsAvailable}"></span>
+    </p>
+
+    <form th:action="@{/bookings/book}" method="post">
+        <input type="hidden" name="userId" value="1" />
+        <input type="hidden" name="flightId" th:value="${flight.id}" />
+
+        <label>Number of Seats:</label>
+        <input type="number" name="seatCount"
+               th:attr="max=${flight.seatsAvailable}"
+               min="1" required />
+
+        <button type="submit">Book Now</button>
+    </form>
+
+    <a th:href="@{/flights}">← Back to Flights</a>
+</div>
+</body>
+</html>
